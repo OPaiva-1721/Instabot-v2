@@ -5,7 +5,7 @@ import { fileURLToPath } from 'url'
 import { mkdirSync } from 'fs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
-const OUTPUT_DIR = join(__dirname, '../../data/images')
+const OUTPUT_DIR = process.env.IMAGES_DIR || join(__dirname, '../../data/images')
 mkdirSync(OUTPUT_DIR, { recursive: true })
 
 async function baixarImagem(url) {
