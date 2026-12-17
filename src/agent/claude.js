@@ -2,7 +2,7 @@ import Anthropic from '@anthropic-ai/sdk'
 
 const client = new Anthropic()
 
-function parseResposta(texto) {
+export function parseResposta(texto) {
   const limpo = texto.replace(/```json|```/g, '').trim()
   const json = JSON.parse(limpo)
   if (typeof json.copy !== 'string' || !Array.isArray(json.hashtags)) {
@@ -13,7 +13,7 @@ function parseResposta(texto) {
   return json
 }
 
-function buildPrompt(produto, nicho = null) {
+export function buildPrompt(produto, nicho = null) {
   const tom = nicho?.claude_tom || process.env.CLAUDE_TOM || 'jovem e animado'
   const hashtagsPadrao = nicho?.claude_hashtags_padrao || process.env.CLAUDE_HASHTAGS_PADRAO || ''
   const promptBase = nicho?.claude_prompt_base || process.env.CLAUDE_PROMPT_BASE || 'Você é um especialista em marketing para Instagram brasileiro.'
