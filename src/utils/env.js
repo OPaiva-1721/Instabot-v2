@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'fs'
 import { fileURLToPath } from 'url'
 
-const ENV_PATH = fileURLToPath(new URL('../../.env', import.meta.url))
+const ENV_PATH = process.env.ENV_PATH || fileURLToPath(new URL('../../.env', import.meta.url))
 
 export function lerEnv() {
   const text = readFileSync(ENV_PATH, 'utf8')
