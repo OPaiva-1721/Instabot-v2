@@ -3,7 +3,7 @@ import { join, dirname } from 'path'
 import { fileURLToPath } from 'url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
-const db = new DatabaseSync(join(__dirname, '../../data/instabot.db'))
+const db = new DatabaseSync(process.env.DB_PATH || join(__dirname, '../../data/instabot.db'))
 
 db.exec('PRAGMA journal_mode = WAL')
 db.exec('PRAGMA foreign_keys = ON')

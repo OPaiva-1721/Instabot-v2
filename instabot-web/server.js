@@ -20,7 +20,7 @@ if (BACKEND) {
     }
   }
   app.use('/api', createProxyMiddleware({ ...proxyOpts, pathRewrite: { '^/api': '' } }))
-  app.use('/images', createProxyMiddleware(proxyOpts))
+  app.use('/images', createProxyMiddleware({ ...proxyOpts, pathRewrite: { '^': '/images' } }))
   app.use('/tiktok', createProxyMiddleware({ ...proxyOpts, pathRewrite: { '^': '/tiktok' } }))
   console.log(`[proxy] /api, /images, /tiktok → ${BACKEND}`)
 } else {

@@ -4,7 +4,7 @@ import { fileURLToPath } from 'url'
 import { lerEnv, salvarEnv } from '../utils/env.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
-const DATA_DIR = join(__dirname, '../../data')
+const DATA_DIR = process.env.DATA_DIR || join(__dirname, '../../data')
 const LOGO_PATH = join(DATA_DIR, 'logo.png')
 
 const ALLOWED_KEYS = new Set([

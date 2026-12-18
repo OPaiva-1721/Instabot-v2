@@ -10,6 +10,8 @@ export function useQueue() {
       const res = await fetch(`${API}/fila`)
       const data = await res.json()
       setProdutos(data)
+    } catch {
+      // backend indisponível: mantém a fila atual e tenta de novo no próximo ciclo
     } finally {
       setLoading(false)
     }
